@@ -9,6 +9,9 @@ public class Stratagem : ISearchableModel
 
     /// <summary>Optional UI accent color (HTML hex, e.g. #2E86AB) used to distinguish stratagems by detachment.</summary>
     public string? DisplayColor { get; set; }
+
+    /// <summary>Detachment that owns this stratagem; null for core stratagems.</summary>
+    public string? DetachmentName { get; set; }
     public int CPCost { get; set; }
 
     public string Phase { get; set; } = "Unknown";
