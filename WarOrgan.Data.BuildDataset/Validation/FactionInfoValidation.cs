@@ -141,6 +141,9 @@ public static class FactionInfoValidation
 
             if (string.IsNullOrWhiteSpace(mission.Description))
                 LoggingBuffer.Error($"Secondary mission '{mission.Name}' is missing its description.");
+
+            if (!mission.FixedEligible && !mission.TacticalEligible)
+                LoggingBuffer.Error($"Secondary mission '{mission.Name}' is not eligible for Fixed or Tactical play.");
         }
     }
 
