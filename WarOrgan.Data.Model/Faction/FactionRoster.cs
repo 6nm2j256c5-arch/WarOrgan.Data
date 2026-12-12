@@ -6,7 +6,7 @@ namespace WarOrgan.Model.Faction;
 public class FactionRoster
 {
     public string Name { get; set; } = "Unknown";
-    public List<Unit> Units { get; set; } = new List<Unit>();
+    public List<WarOrgan.Model.Unit.Unit> Units { get; set; } = new List<WarOrgan.Model.Unit.Unit>();
     public List<Detachment> Detachments { get; set; } = new List<Detachment>();
     public List<UnitInfoSection> ArmyRules { get; set; } = new List<UnitInfoSection>();
 
