@@ -1,5 +1,5 @@
 {
-  "Features": "ArmyRules",
+  "Features": "ArmyRules, SecondaryMissions, ArmyListLimits",
   "Factions": [
     {
       "Name": "Sentinels",
@@ -234,6 +234,18 @@
       "EnhancementLimit": 0,
       "UnitLimit": 0,
       "Name": "2000 points"
+    }
+  ],
+  "SecondaryMissions": [
+    {
+      "Name": "Example Only: Hold the Beacon",
+      "FixedEligible": false,
+      "TacticalEligible": true,
+      "Description": "Example text only; this is not a Warhammer mission card. At the end of your turn, score 1 point if you control the beacon objective.",
+      "SourceId": "fracture-example-mission",
+      "SourceUrl": "https://example.com/",
+      "SourceVersion": "1.0",
+      "EffectiveDate": "2026-12-12"
     }
   ]
 }
