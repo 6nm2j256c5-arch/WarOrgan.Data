@@ -1,18 +1,23 @@
 # Extended dataset contracts
 
-This branch adds two optional, backward-compatible dataset contracts.
+This branch adds optional, backward-compatible dataset contracts.
 
 ## Secondary Missions
 
 `DataSetDefinition.SecondaryMissions` contains mission-card entries shared by the dataset rather than tied to one faction roster. Each entry has:
 
 - `Name`: display title.
-- `FixedEligible`: whether the card can be selected as one of the two Fixed missions.
-- `TacticalEligible`: whether the card can be drawn/used as a Tactical mission (defaults to true).
+- `FixedEligible`: whether the card can be selected as a Fixed mission.
+- `TacticalEligible`: whether the card can be drawn/used as a Tactical mission.
+- `AttackerEligible` / `DefenderEligible`: whether the card belongs to each side's deck. Both default to true for a shared card set.
+- `CardImageUrl`: optional verified HTTPS URL for card artwork. Null when no stable, verified asset is available.
 - `Description`: complete card text and scoring instructions.
-- `SourceId`, `SourceUrl`, `SourceVersion`, `EffectiveDate`: required provenance fields; the builder rejects missing provenance or non-HTTPS URLs.
+- `WhenDrawn`: optional separate instruction shown when the card is drawn.
+- `ObjectiveActions`: zero or more action procedures defined by the card.
+- `Scoring`: scoring timing, conditions, VP values and caps, kept as readable text.
+- `SourceId`, `SourceUrl`, `SourceVersion`, `EffectiveDate`: source provenance.
 
-Example:
+Example (illustrative only; not a real Warhammer card):
 
 ```json
 {
@@ -21,19 +26,27 @@ Example:
       "Name": "Example Mission",
       "FixedEligible": false,
       "TacticalEligible": true,
-      "Description": "Full verified mission-card description and scoring instructions.",
+      "AttackerEligible": true,
+      "DefenderEligible": true,
+      "CardImageUrl": null,
+      "Description": "Complete verified card text and scoring instructions.",
+      "WhenDrawn": null,
+      "ObjectiveActions": [],
+      "Scoring": "At the end of the turn ...",
       "SourceId": "chapter-approved-2026-27",
       "SourceUrl": "https://example.com/",
       "SourceVersion": "2026-27",
-      "EffectiveDate": "2026-12-09"
+      "EffectiveDate": "2026-12-12"
     }
   ]
 }
 ```
 
-The current 2026–27 deck has 18 Secondary Mission cards, of which 4 are Fixed-eligible and 14 are Tactical-only (secondary cross-check: https://www.11th.help/secondary_missions.html). The official Games Workshop article confirms that the 2026–27 deck refreshes Secondary Mission cards: https://www.warhammer-community.com/en-gb/articles/p3i6aa3h/the-chapter-approved-deck-what-is-it-and-how-does-it-work/. The dataset builder validates unique mission names, non-empty descriptions and at least one supported play mode. This data contract does not itself implement the app UI. WarOrgan must render a separate **Secondary Missions** section in roster view and let each mission description expand/collapse. The app must also handle scrolling and saved-roster viewing.
+The current 2026–27 deck inventory has 18 unique Secondary Mission cards shared across Attacker and Defender, rather than 36 duplicated definitions. Four are Fixed-eligible and all 18 are Tactical-eligible. This data contract does not itself implement the app UI. WarOrgan must render a separate **Secondary Missions** section in saved-roster view, with independent expand/collapse and scrolling suitable for iPhone/iPad.
 
-Do not populate the production list from summaries or older mission decks. Add mission records only after the active official Chapter Approved deck and applicable errata are verified.
+The builder validates unique mission names, non-empty descriptions, at least one supported play mode, and required source provenance. Card image URLs are optional: do not fabricate image addresses or embed unverified external assets. Do not populate production records from summaries or older mission decks. Keep full rules text, When Drawn instructions, Objective Actions and scoring conditions intact.
+
+Working current reference: https://wahapedia.ru/wh40k11ed/the-rules/mission-deck-2026-27/#Secondary-Mission-deck. Cross-check applicable official Games Workshop deck material and FAQs/errata where available. Do not silently replace the user-designated current 2026–27 source with a prior deck.
 
 ## Army list unit-count limits
 
@@ -65,13 +78,11 @@ Example for Death Guard:
 }
 ```
 
-The builder validates that each limit references a unit in the roster, that the maximum is positive, and that there are no duplicate limits for a unit at the same scope.
-
-The app must enforce the effective limit when units are added or removed from an army list and revalidate an existing list when its selected detachment changes. A dataset note alone is not enforcement.
+The builder validates that each limit references a unit in the roster, that the maximum is positive, and that there are no duplicate limits for a unit at the same scope. The app must enforce the effective limit when units are added or removed from an army list and revalidate an existing list when its selected detachment changes. A dataset note alone is not enforcement.
 
 ## Compatibility and app work required
 
-Both properties are optional and default to empty lists, so existing dataset JSON remains deserializable. The shared model and builder can carry and validate the data, but the WarOrgan application must be updated to consume these new properties before they have visible or enforcing behavior. The application source is not part of this repository.
+All added properties are optional and have safe defaults, so existing dataset JSON remains deserializable. The shared model and builder can carry and validate these fields, but the WarOrgan application must be updated to consume them before they have visible or enforcing behavior. The application source is not part of this repository; no app-side UI implementation is claimed by this PR.
 
 ## Detachment colour metadata
 
