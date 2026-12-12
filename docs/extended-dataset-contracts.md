@@ -7,7 +7,8 @@ This branch adds two optional, backward-compatible dataset contracts.
 `DataSetDefinition.SecondaryMissions` contains mission-card entries shared by the dataset rather than tied to one faction roster. Each entry has:
 
 - `Name`: display title.
-- `Type`: optional classification such as `Fixed` or `Tactical`.
+- `FixedEligible`: whether the card can be selected as one of the two Fixed missions.
+- `TacticalEligible`: whether the card can be drawn/used as a Tactical mission (defaults to true).
 - `Description`: complete card text and scoring instructions.
 - `SourceId`, `SourceVersion`, `EffectiveDate`: optional provenance fields.
 
@@ -18,7 +19,8 @@ Example:
   "SecondaryMissions": [
     {
       "Name": "Example Mission",
-      "Type": "Tactical",
+      "FixedEligible": false,
+      "TacticalEligible": true,
       "Description": "Full verified mission-card description and scoring instructions.",
       "SourceId": "chapter-approved-2026-27",
       "SourceVersion": "2026-27",
@@ -28,7 +30,7 @@ Example:
 }
 ```
 
-The dataset builder validates unique mission names and non-empty descriptions. This data contract does not itself implement the app UI. WarOrgan must render a separate **Secondary Missions** section in roster view and let each mission description expand/collapse. The app must also handle scrolling and saved-roster viewing.
+The current 2026–27 deck has 18 Secondary Mission cards, of which 4 are Fixed-eligible and 14 are Tactical-only (secondary cross-check: https://www.11th.help/secondary_missions.html). The official Games Workshop article confirms that the 2026–27 deck refreshes Secondary Mission cards: https://www.warhammer-community.com/en-gb/articles/p3i6aa3h/the-chapter-approved-deck-what-is-it-and-how-does-it-work/. The dataset builder validates unique mission names, non-empty descriptions and at least one supported play mode. This data contract does not itself implement the app UI. WarOrgan must render a separate **Secondary Missions** section in roster view and let each mission description expand/collapse. The app must also handle scrolling and saved-roster viewing.
 
 Do not populate the production list from summaries or older mission decks. Add mission records only after the active official Chapter Approved deck and applicable errata are verified.
 
