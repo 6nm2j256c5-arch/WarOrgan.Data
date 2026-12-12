@@ -10,7 +10,7 @@ This branch adds two optional, backward-compatible dataset contracts.
 - `FixedEligible`: whether the card can be selected as one of the two Fixed missions.
 - `TacticalEligible`: whether the card can be drawn/used as a Tactical mission (defaults to true).
 - `Description`: complete card text and scoring instructions.
-- `SourceId`, `SourceUrl`, `SourceVersion`, `EffectiveDate`: optional provenance fields.
+- `SourceId`, `SourceUrl`, `SourceVersion`, `EffectiveDate`: required provenance fields; the builder rejects missing provenance or non-HTTPS URLs.
 
 Example:
 
@@ -23,7 +23,7 @@ Example:
       "TacticalEligible": true,
       "Description": "Full verified mission-card description and scoring instructions.",
       "SourceId": "chapter-approved-2026-27",
-      "SourceUrl": "https://www.warhammer-community.com/",
+      "SourceUrl": "https://www.warhammer-community.com/en-gb/articles/p3i6aa3h/the-chapter-approved-deck-what-is-it-and-how-does-it-work/",
       "SourceVersion": "2026-27",
       "EffectiveDate": "2026-12-09"
     }
