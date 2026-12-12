@@ -7,6 +7,9 @@ public class Detachment : ISearchableModel
     public string Name { get; set; } = "Unknown";
     public int Cost { get; set; } = 1;
 
+    /// <summary>Optional hex colour used to distinguish this detachment and its stratagems in the app.</summary>
+    public string? Color { get; set; }
+
     public DetachmentRule? Rule { get; set; }
     public List<string>? Tags { get; set; }
     public List<string>? ForceDispositions { get; set; }
