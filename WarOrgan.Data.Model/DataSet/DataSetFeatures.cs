@@ -1,4 +1,4 @@
-﻿using System.Text.Json.Serialization;
+using System.Text.Json.Serialization;
 
 namespace WarOrgan.Model.DataSet;
 
@@ -12,5 +12,7 @@ public enum DataSetFeatures : ulong
     Stratagems = 4,
     Enhancements = 8,
     Dispositions = 16,
-    All = ArmyRules | Detachments | Stratagems | Enhancements | Dispositions
+    SecondaryMissions = 32,
+    ArmyListLimits = 64,
+    All = ArmyRules | Detachments | Stratagems | Enhancements | Dispositions | SecondaryMissions | ArmyListLimits
 }
