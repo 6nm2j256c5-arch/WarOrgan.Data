@@ -42,12 +42,11 @@ public static class Validation
             LoggingBuffer.Error($"{roster.Name}: empty roster.");
 
         roster.Units.Select(u => u.Id).ValidateUnique($"{roster.Name} units");
+        unitNames ??= roster.Units.Select(u => u.Id).ToHashSet();
         roster.ValidateArmyListLimits(unitNames);
 
         roster.ValidatePoints();
         roster.ValidateRegAbilities(definition);
-
-        unitNames ??= roster.Units.Select(u => u.Id).ToHashSet();
 
         foreach (var unit in roster.Units)
         {
@@ -95,7 +94,11 @@ public static class Validation
         ValidateLimits(roster.ArmyListLimits, $"{roster.Name} roster", unitNames);
 
         foreach (var detachment in roster.Detachments)
+        {
             ValidateLimits(detachment.ArmyListLimits, $"{roster.Name}.{detachment.Name}", unitNames);
+            if (!string.IsNullOrWhiteSpace(detachment.Color) && !IsHexColor(detachment.Color))
+                LoggingBuffer.Error($"{roster.Name}.{detachment.Name}: detachment color must be a #RRGGBB hex value.");
+        }
     }
 
     private static void ValidateLimits(IEnumerable<ArmyListLimit>? limits, string context, HashSet<string> unitNames)
@@ -112,5 +115,8 @@ public static class Validation
                 LoggingBuffer.Error($"{context}: army-list limit for '{limit.UnitId}' must be greater than zero.");
         }
     }
+
+    private static bool IsHexColor(string value) =>
+        value.Length == 7 && value[0] == '#' && value.Skip(1).All(Uri.IsHexDigit);
 
 }
