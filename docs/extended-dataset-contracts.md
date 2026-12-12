@@ -1,0 +1,89 @@
+# Extended dataset contracts
+
+This branch adds optional, backward-compatible dataset contracts.
+
+## Secondary Missions
+
+`DataSetDefinition.SecondaryMissions` contains mission-card entries shared by the dataset rather than tied to one faction roster. Each entry has:
+
+- `Name`: display title.
+- `FixedEligible`: whether the card can be selected as a Fixed mission.
+- `TacticalEligible`: whether the card can be drawn/used as a Tactical mission.
+- `AttackerEligible` / `DefenderEligible`: whether the card belongs to each side's deck. Both default to true for a shared card set.
+- `CardImageUrl`: optional verified HTTPS URL for card artwork. Null when no stable, verified asset is available.
+- `Description`: complete card text and scoring instructions.
+- `WhenDrawn`: optional separate instruction shown when the card is drawn.
+- `ObjectiveActions`: zero or more action procedures defined by the card.
+- `Scoring`: scoring timing, conditions, VP values and caps, kept as readable text.
+- `SourceId`, `SourceUrl`, `SourceVersion`, `EffectiveDate`: source provenance.
+
+Example (illustrative only; not a real Warhammer card):
+
+```json
+{
+  "SecondaryMissions": [
+    {
+      "Name": "Example Mission",
+      "FixedEligible": false,
+      "TacticalEligible": true,
+      "AttackerEligible": true,
+      "DefenderEligible": true,
+      "CardImageUrl": null,
+      "Description": "Complete verified card text and scoring instructions.",
+      "WhenDrawn": null,
+      "ObjectiveActions": [],
+      "Scoring": "At the end of the turn ...",
+      "SourceId": "chapter-approved-2026-27",
+      "SourceUrl": "https://example.com/",
+      "SourceVersion": "2026-27",
+      "EffectiveDate": "2026-12-12"
+    }
+  ]
+}
+```
+
+The current 2026–27 deck inventory has 18 unique Secondary Mission cards shared across Attacker and Defender, rather than 36 duplicated definitions. Four are Fixed-eligible and all 18 are Tactical-eligible. This data contract does not itself implement the app UI. WarOrgan must render a separate **Secondary Missions** section in saved-roster view, with independent expand/collapse and scrolling suitable for iPhone/iPad.
+
+The builder validates unique mission names, non-empty descriptions, at least one supported play mode, and required source provenance. Card image URLs are optional: do not fabricate image addresses or embed unverified external assets. Do not populate production records from summaries or older mission decks. Keep full rules text, When Drawn instructions, Objective Actions and scoring conditions intact.
+
+Working current reference: https://wahapedia.ru/wh40k11ed/the-rules/mission-deck-2026-27/#Secondary-Mission-deck. Cross-check applicable official Games Workshop deck material and FAQs/errata where available. Do not silently replace the user-designated current 2026–27 source with a prior deck.
+
+## Army list unit-count limits
+
+`FactionRoster.ArmyListLimits` defines default maximum unit-selection counts. `Detachment.ArmyListLimits` overrides a matching `UnitId` while that detachment is selected. An omitted detachment override inherits the roster-level limit.
+
+Example for Death Guard:
+
+```json
+{
+  "ArmyListLimits": [
+    {
+      "UnitId": "POXWALKERS",
+      "MaxUnits": 3,
+      "Description": "Maximum of three Poxwalkers units in a Death Guard army."
+    }
+  ],
+  "Detachments": [
+    {
+      "Name": "Shamblerot Vectorium",
+      "ArmyListLimits": [
+        {
+          "UnitId": "POXWALKERS",
+          "MaxUnits": 6,
+          "Description": "Shamblerot Vectorium increases the Poxwalkers limit to six units."
+        }
+      ]
+    }
+  ]
+}
+```
+
+The builder validates that each limit references a unit in the roster, that the maximum is positive, and that there are no duplicate limits for a unit at the same scope. The app must enforce the effective limit when units are added or removed from an army list and revalidate an existing list when its selected detachment changes. A dataset note alone is not enforcement.
+
+## Compatibility and app work required
+
+All added properties are optional and have safe defaults, so existing dataset JSON remains deserializable. The shared model and builder can carry and validate these fields, but the WarOrgan application must be updated to consume them before they have visible or enforcing behavior. The application source is not part of this repository; no app-side UI implementation is claimed by this PR.
+
+## Detachment colour metadata
+
+`Detachment.Color` is an optional `#RRGGBB` value. The app can use it for the detachment label and for the colour accent on that detachment's Stratagems. A missing value means the app should use its default faction/theme colour. The dataset builder validates the hex format.

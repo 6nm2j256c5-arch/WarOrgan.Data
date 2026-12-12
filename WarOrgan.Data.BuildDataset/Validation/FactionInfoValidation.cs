@@ -41,6 +41,7 @@ public static class FactionInfoValidation
             LoggingBuffer.Error($"Roster '{roster.Name}' is not registered in the dataset definition.");
 
         definition.ValidateAllies(entries);
+        definition.ValidateSecondaryMissions();
         definition.CoreAbilities.ValidateDefinitions("Core abilities");
         definition.WeaponAbilities.ValidateDefinitions("Weapon abilities");
     }
@@ -128,4 +129,30 @@ public static class FactionInfoValidation
     {
         return Regex.IsMatch(color, "^#[0-9a-fA-F]{6}$");
     }
+    private static void ValidateSecondaryMissions(this DataSetDefinition definition)
+    {
+        var missions = definition.SecondaryMissions ?? [];
+        missions.Select(m => m.Name).ValidateUnique("Secondary mission names", StringComparer.OrdinalIgnoreCase);
+
+        foreach (var mission in missions)
+        {
+            if (string.IsNullOrWhiteSpace(mission.Name) || mission.Name == "Unknown")
+                LoggingBuffer.Error("A secondary mission is missing its name.");
+
+            if (string.IsNullOrWhiteSpace(mission.Description))
+                LoggingBuffer.Error($"Secondary mission '{mission.Name}' is missing its description.");
+
+            if (!mission.FixedEligible && !mission.TacticalEligible)
+                LoggingBuffer.Error($"Secondary mission '{mission.Name}' is not eligible for Fixed or Tactical play.");
+
+            if (string.IsNullOrWhiteSpace(mission.SourceId)
+                || string.IsNullOrWhiteSpace(mission.SourceVersion)
+                || string.IsNullOrWhiteSpace(mission.EffectiveDate))
+                LoggingBuffer.Error($"Secondary mission '{mission.Name}' is missing source ID, version or effective date.");
+
+            if (!Uri.TryCreate(mission.SourceUrl, UriKind.Absolute, out var sourceUri) || sourceUri.Scheme != Uri.UriSchemeHttps)
+                LoggingBuffer.Error($"Secondary mission '{mission.Name}' is missing a valid HTTPS source URL.");
+        }
+    }
+
 }

@@ -1,0 +1,21 @@
+name: Build dataset model
+
+on:
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Build shared model and dataset builder
+        run: dotnet build WarOrgan.Data.BuildDataset/WarOrgan.Data.BuildDataset.csproj --configuration Release
+      - name: Validate example dataset
+        run: dotnet run --project WarOrgan.Data.BuildDataset/WarOrgan.Data.BuildDataset.csproj --configuration Release
