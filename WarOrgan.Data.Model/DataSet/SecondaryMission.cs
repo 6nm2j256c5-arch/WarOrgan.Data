@@ -36,6 +36,9 @@ public class SecondaryMission
     /// <summary>Scoring timing, conditions, VP values and caps in readable form.</summary>
     public string? Scoring { get; set; }
 
+    /// <summary>Official errata and FAQ clarifications that apply to this mission card.</summary>
+    public List<SecondaryMissionRuleNote> RuleNotes { get; set; } = new();
+
     /// <summary>Optional source identifier matching dataset source metadata.</summary>
     public string SourceId { get; set; } = string.Empty;
 
