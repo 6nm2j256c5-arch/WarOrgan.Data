@@ -20606,5 +20606,12 @@
       "MaxUnits": 1,
       "Description": "Example-only limit used to validate the army-list limit data contract."
     }
+  ],
+  "Detachments": [
+    {
+      "Name": "Example Detachment",
+      "Cost": 1,
+      "Color": "#315C91"
+    }
   ]
 }
