@@ -1,5 +1,5 @@
 {
-  "Features": "ArmyRules, SecondaryMissions, ArmyListLimits",
+  "Features": "ArmyRules, Detachments, SecondaryMissions, ArmyListLimits",
   "Factions": [
     {
       "Name": "Sentinels",
