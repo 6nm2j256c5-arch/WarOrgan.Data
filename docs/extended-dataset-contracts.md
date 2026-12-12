@@ -98,3 +98,20 @@ Within one `WargearOption`, each `WargearChoice` is one alternative, and its `It
 The Chaos Rhino is a concrete regression case: its first group offers Combi-bolter or Combi-weapon; its second group offers Combi-bolter only; its third group offers Havoc launcher only. Selecting Combi-bolter in both first and second groups is legal. The Combi-weapon is not an option in the second group. A saved roster must retain both selected slot instances.
 
 Until the model adds explicit persistent slot IDs, a client selection reference must be scoped to its owning unit/model composition, model-wargear set, and option-group position (and to the chosen alternative within that group). It must not be keyed solely by item ID or display text. This is an app behavior requirement; the shared data model carries the independent groups but cannot enforce client selection behavior by itself.
+
+
+## Persisting slot-aware wargear choices in saved rosters
+
+The legacy `ModelWargearRef.Wargear` list remains available for backward compatibility and flattened display/export. New or updated clients should also persist the source choice identity:
+
+- `ModelWargearRef.WargearSetIndex`: zero-based index of the selected `ModelComposition.Wargear` starting set. Nullable so older saved lists remain valid.
+- `ModelWargearRef.OptionSelections`: one `ModelWargearOptionRef` per application of an option choice.
+- `ModelWargearOptionRef.OptionIndex`: zero-based index in the selected starting set's `Options` list.
+- `ModelWargearOptionRef.ChoiceIndex`: zero-based index of the chosen alternative in that option group's `Options` list.
+- `ModelWargearOptionRef.Items`: granted item IDs, retaining duplicates.
+
+Indices are scoped to the owning `UnitRef` and `ModelWargearRef`, not global IDs. If an option group has `Max > 1`, persist one selection record per application. The legacy `Wargear` list should continue to be populated so older readers and existing export paths remain usable. When reading older rosters with null `WargearSetIndex` or empty/missing `OptionSelections`, retain the existing legacy behavior; do not fabricate slot identities by globally deduplicating item names.
+
+For Chaos Rhino, the two Combi-bolter selections must serialize as separate records with different `OptionIndex` values (the first and second option groups), while the selected items in each record remain `combi-bolter`. The first group's Combi-weapon alternative is identified by its `ChoiceIndex`; it is not valid for the second group.
+
+This additive model change makes slot identity representable in saved-roster JSON. It does not claim the iOS app has been updated to populate or consume these properties; client integration and migration tests remain required.
