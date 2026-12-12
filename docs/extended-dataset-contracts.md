@@ -72,3 +72,7 @@ The app must enforce the effective limit when units are added or removed from an
 ## Compatibility and app work required
 
 Both properties are optional and default to empty lists, so existing dataset JSON remains deserializable. The shared model and builder can carry and validate the data, but the WarOrgan application must be updated to consume these new properties before they have visible or enforcing behavior. The application source is not part of this repository.
+
+## Detachment colour metadata
+
+`Detachment.Color` is an optional `#RRGGBB` value. The app can use it for the detachment label and for the colour accent on that detachment's Stratagems. A missing value means the app should use its default faction/theme colour. The dataset builder validates the hex format.
