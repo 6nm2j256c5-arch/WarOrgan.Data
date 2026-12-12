@@ -145,9 +145,13 @@ public static class FactionInfoValidation
             if (!mission.FixedEligible && !mission.TacticalEligible)
                 LoggingBuffer.Error($"Secondary mission '{mission.Name}' is not eligible for Fixed or Tactical play.");
 
-            if (!string.IsNullOrWhiteSpace(mission.SourceUrl)
-                && (!Uri.TryCreate(mission.SourceUrl, UriKind.Absolute, out var sourceUri) || sourceUri.Scheme != Uri.UriSchemeHttps))
-                LoggingBuffer.Error($"Secondary mission '{mission.Name}' has a non-HTTPS source URL.");
+            if (string.IsNullOrWhiteSpace(mission.SourceId)
+                || string.IsNullOrWhiteSpace(mission.SourceVersion)
+                || string.IsNullOrWhiteSpace(mission.EffectiveDate))
+                LoggingBuffer.Error($"Secondary mission '{mission.Name}' is missing source ID, version or effective date.");
+
+            if (!Uri.TryCreate(mission.SourceUrl, UriKind.Absolute, out var sourceUri) || sourceUri.Scheme != Uri.UriSchemeHttps)
+                LoggingBuffer.Error($"Secondary mission '{mission.Name}' is missing a valid HTTPS source URL.");
         }
     }
 
