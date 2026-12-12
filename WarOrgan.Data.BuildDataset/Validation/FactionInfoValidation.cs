@@ -41,6 +41,7 @@ public static class FactionInfoValidation
             LoggingBuffer.Error($"Roster '{roster.Name}' is not registered in the dataset definition.");
 
         definition.ValidateAllies(entries);
+        definition.ValidateSecondaryMissions();
         definition.CoreAbilities.ValidateDefinitions("Core abilities");
         definition.WeaponAbilities.ValidateDefinitions("Weapon abilities");
     }
@@ -128,4 +129,19 @@ public static class FactionInfoValidation
     {
         return Regex.IsMatch(color, "^#[0-9a-fA-F]{6}$");
     }
+    private static void ValidateSecondaryMissions(this DataSetDefinition definition)
+    {
+        var missions = definition.SecondaryMissions ?? [];
+        missions.Select(m => m.Name).ValidateUnique("Secondary mission names", StringComparer.OrdinalIgnoreCase);
+
+        foreach (var mission in missions)
+        {
+            if (string.IsNullOrWhiteSpace(mission.Name) || mission.Name == "Unknown")
+                LoggingBuffer.Error("A secondary mission is missing its name.");
+
+            if (string.IsNullOrWhiteSpace(mission.Description))
+                LoggingBuffer.Error($"Secondary mission '{mission.Name}' is missing its description.");
+        }
+    }
+
 }
