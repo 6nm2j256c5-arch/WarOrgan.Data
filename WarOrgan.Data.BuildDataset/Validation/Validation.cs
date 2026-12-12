@@ -42,6 +42,7 @@ public static class Validation
             LoggingBuffer.Error($"{roster.Name}: empty roster.");
 
         roster.Units.Select(u => u.Id).ValidateUnique($"{roster.Name} units");
+        roster.ValidateArmyListLimits(unitNames);
 
         roster.ValidatePoints();
         roster.ValidateRegAbilities(definition);
@@ -89,4 +90,27 @@ public static class Validation
             if (ability.Text.Split("\r\n").Length > 4)
                 LoggingBuffer.Warn($"Potential wording layout issue in {faction}.{unit.Id}.{ability.Title}.");
     }
+    private static void ValidateArmyListLimits(this FactionRoster roster, HashSet<string> unitNames)
+    {
+        ValidateLimits(roster.ArmyListLimits, $"{roster.Name} roster", unitNames);
+
+        foreach (var detachment in roster.Detachments)
+            ValidateLimits(detachment.ArmyListLimits, $"{roster.Name}.{detachment.Name}", unitNames);
+    }
+
+    private static void ValidateLimits(IEnumerable<ArmyListLimit>? limits, string context, HashSet<string> unitNames)
+    {
+        var entries = limits?.ToList() ?? [];
+        entries.Select(x => x.UnitId).ValidateUnique($"{context} army-list limits", StringComparer.OrdinalIgnoreCase);
+
+        foreach (var limit in entries)
+        {
+            if (string.IsNullOrWhiteSpace(limit.UnitId) || !unitNames.Contains(limit.UnitId))
+                LoggingBuffer.Error($"{context}: army-list limit references unknown unit '{limit.UnitId}'.");
+
+            if (limit.MaxUnits <= 0)
+                LoggingBuffer.Error($"{context}: army-list limit for '{limit.UnitId}' must be greater than zero.");
+        }
+    }
+
 }
