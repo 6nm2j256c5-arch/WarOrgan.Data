@@ -23,7 +23,7 @@ Example:
       "TacticalEligible": true,
       "Description": "Full verified mission-card description and scoring instructions.",
       "SourceId": "chapter-approved-2026-27",
-      "SourceUrl": "https://www.warhammer-community.com/en-gb/articles/p3i6aa3h/the-chapter-approved-deck-what-is-it-and-how-does-it-work/",
+      "SourceUrl": "https://example.com/",
       "SourceVersion": "2026-27",
       "EffectiveDate": "2026-12-09"
     }
