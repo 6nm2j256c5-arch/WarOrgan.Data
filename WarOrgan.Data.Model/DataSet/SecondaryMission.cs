@@ -19,9 +19,9 @@ public class SecondaryMission
     public string Description { get; set; } = string.Empty;
 
     /// <summary>Optional source identifier matching dataset source metadata.</summary>
-    public string? SourceId { get; set; }
+    public string SourceId { get; set; } = string.Empty;
 
-    public string? SourceUrl { get; set; }
-    public string? SourceVersion { get; set; }
-    public string? EffectiveDate { get; set; }
+    public string SourceUrl { get; set; } = string.Empty;
+    public string SourceVersion { get; set; } = string.Empty;
+    public string EffectiveDate { get; set; } = string.Empty;
 }
