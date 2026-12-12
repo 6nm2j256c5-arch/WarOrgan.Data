@@ -1,10 +1,9 @@
 name: Build dataset model
 
 on:
-  push:
-    branches: [master, feature/secondary-missions-and-army-list-limits]
   pull_request:
     branches: [master]
+  workflow_dispatch:
 
 jobs:
   build:
