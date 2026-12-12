@@ -9,8 +9,11 @@ public class SecondaryMission
 {
     public string Name { get; set; } = "Unknown";
 
-    /// <summary>Mission classification, for example Fixed or Tactical.</summary>
-    public string? Type { get; set; }
+    /// <summary>Whether this card is eligible to be selected as a Fixed mission.</summary>
+    public bool FixedEligible { get; set; }
+
+    /// <summary>Whether this card can be drawn/used as a Tactical mission.</summary>
+    public bool TacticalEligible { get; set; } = true;
 
     /// <summary>Complete mission-card description and scoring instructions.</summary>
     public string Description { get; set; } = string.Empty;
