@@ -87,3 +87,14 @@ All added properties are optional and have safe defaults, so existing dataset JS
 ## Detachment colour metadata
 
 `Detachment.Color` is an optional `#RRGGBB` value. The app can use it for the detachment label and for the colour accent on that detachment's Stratagems. A missing value means the app should use its default faction/theme colour. The dataset builder validates the hex format.
+
+
+## Independent wargear option slots and repeated selections
+
+A `ModelWargear.Options` list contains independent option groups. Each `WargearOption` is a separate choice slot/group and must be evaluated independently; the same item ID may legitimately occur in more than one group. Do not flatten all groups into one global set of item IDs or deduplicate choices by display name, weapon profile, or item ID.
+
+Within one `WargearOption`, each `WargearChoice` is one alternative, and its `Items` list contains all items granted by selecting that alternative. Repeated IDs inside `Items` represent multiple copies, as documented on `WargearChoice`. Preserve the distinction between (a) repeated item IDs across independent option groups and (b) multiple copies granted by one selected choice.
+
+The Chaos Rhino is a concrete regression case: its first group offers Combi-bolter or Combi-weapon; its second group offers Combi-bolter only; its third group offers Havoc launcher only. Selecting Combi-bolter in both first and second groups is legal. The Combi-weapon is not an option in the second group. A saved roster must retain both selected slot instances.
+
+Until the model adds explicit persistent slot IDs, a client selection reference must be scoped to its owning unit/model composition, model-wargear set, and option-group position (and to the chosen alternative within that group). It must not be keyed solely by item ID or display text. This is an app behavior requirement; the shared data model carries the independent groups but cannot enforce client selection behavior by itself.
