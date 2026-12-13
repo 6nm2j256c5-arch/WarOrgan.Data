@@ -8,6 +8,7 @@ public interface IUnit : ISearchableModel
 {
     string Id { get; }
     string? DisplayName { get; }
+    string? CategoryOverride { get; }
     string? Faction { get; }
     UnitFlags Flags { get; }
     bool IsLegend { get; }
