@@ -9,8 +9,11 @@ public static class KeywordValidation
     public static void ValidateCategoryKeywords(this DataSetDefinition definition, IEnumerable<Unit> units)
     {
         var keywords = units
-            .SelectMany(unit => unit.Keywords.Concat(
-                unit.UnitComposition.ModelCompositions.SelectMany(model => model.Keywords)))
+            .SelectMany(unit => unit.Keywords
+                .Concat(unit.UnitComposition.ModelCompositions.SelectMany(model => model.Keywords))
+                .Append(unit.CategoryOverride)
+                .Where(keyword => !string.IsNullOrWhiteSpace(keyword))
+                .Select(keyword => keyword!))
             .ToHashSet(StringComparer.Ordinal);
 
         foreach (var category in definition.CategoryKeywords)
