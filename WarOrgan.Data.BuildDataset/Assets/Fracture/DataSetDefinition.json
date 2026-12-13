@@ -1,5 +1,5 @@
 {
-  "Features": "ArmyRules, Detachments, SecondaryMissions, ArmyListLimits",
+  "Features": "ArmyRules, UnitCategoryOverrides",
   "Factions": [
     {
       "Name": "Sentinels",
@@ -257,6 +257,11 @@
           "EventPlayOnly": true
         }
       ]
+    }
+  ],
+  "CategoryKeywords": [
+    {
+      "Keyword": "Character"
     }
   ]
 }
