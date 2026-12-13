@@ -14,5 +14,6 @@ public enum DataSetFeatures : ulong
     Dispositions = 16,
     SecondaryMissions = 32,
     ArmyListLimits = 64,
-    All = ArmyRules | Detachments | Stratagems | Enhancements | Dispositions | SecondaryMissions | ArmyListLimits
+    UnitCategoryOverrides = 128,
+    All = ArmyRules | Detachments | Stratagems | Enhancements | Dispositions | SecondaryMissions | ArmyListLimits | UnitCategoryOverrides
 }
