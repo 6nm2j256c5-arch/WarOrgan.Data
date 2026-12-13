@@ -32,6 +32,7 @@ public static class FactionInfoValidation
 
         definition.BattleSizeDefinitions.ValidateBattleSizes();
         definition.ValidateCategoryKeywords(rosters.SelectMany(r => r.Units));
+        definition.ValidateCategoryOverrides(rosters.SelectMany(r => r.Units));
 
         foreach (var faction in definition.Factions)
             faction.ValidateFaction(entries);
@@ -129,6 +130,33 @@ public static class FactionInfoValidation
     {
         return Regex.IsMatch(color, "^#[0-9a-fA-F]{6}$");
     }
+
+    private static void ValidateCategoryOverrides(this DataSetDefinition definition, IEnumerable<WarOrgan.Model.Unit.Unit> units)
+    {
+        var categoryKeys = definition.CategoryKeywords
+            .Select(category => category.Keyword)
+            .ToHashSet(StringComparer.Ordinal);
+        var overrides = units.Where(unit => unit.CategoryOverride is not null).ToList();
+        if (overrides.Count == 0)
+            return;
+
+        if (!definition.Features.HasFlag(DataSetFeatures.UnitCategoryOverrides))
+            LoggingBuffer.Error("Unit CategoryOverride values are present but the UnitCategoryOverrides feature is not enabled.");
+
+        foreach (var unit in overrides)
+        {
+            var category = unit.CategoryOverride!;
+            if (string.IsNullOrWhiteSpace(category) || category != category.Trim())
+            {
+                LoggingBuffer.Error($"{unit.Id}: CategoryOverride must be a non-empty, trimmed category key.");
+                continue;
+            }
+
+            if (!categoryKeys.Contains(category))
+                LoggingBuffer.Error($"{unit.Id}: CategoryOverride '{category}' is not declared in DataSetDefinition.CategoryKeywords.");
+        }
+    }
+
     private static void ValidateSecondaryMissions(this DataSetDefinition definition)
     {
         var missions = definition.SecondaryMissions ?? [];
