@@ -39,6 +39,10 @@ public class DataSetDefinition
     /// <summary>The set of valid list sizes.</summary>
     public List<BattleSizeDefinition> BattleSizeDefinitions { get; set; } = new();
 
-    /// <summary>The set of keywords that are used for unit categorization.</summary>
+    /// <summary>
+    /// Category keys and their display order. A unit's optional CategoryOverride references
+    /// one of these keys and routes that unit to exactly one display category without
+    /// changing its game keywords.
+    /// </summary>
     public List<CategoryKeyword> CategoryKeywords { get; set; } = new();
 }
