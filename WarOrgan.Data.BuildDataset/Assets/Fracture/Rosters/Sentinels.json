@@ -1035,7 +1035,8 @@
           "ModelCount": 1,
           "Cost": 60
         }
-      ]
+      ],
+      "CategoryOverride": "Character"
     },
     {
       "Id": "COMMANDER (FRONTLINE ARMOUR)",
