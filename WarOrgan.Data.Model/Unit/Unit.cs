@@ -12,6 +12,13 @@ public class Unit : IUnit
     public string Id { get; set; } = "UNKNOWN";
     public string? DisplayName { get; set; }
 
+    /// <summary>
+    /// Optional presentation-only category key. When set, the app must place this unit
+    /// exactly once in the matching DataSetDefinition.CategoryKeywords entry, ahead of
+    /// keyword-derived categorization. This does not change game Keywords or FactionKeywords.
+    /// </summary>
+    public string? CategoryOverride { get; set; }
+
     public string? Faction { get; set; }
     public UnitFlags Flags { get; set; }
 

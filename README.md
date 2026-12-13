@@ -9,6 +9,10 @@ We recommend forking this repository to create and maintain your own dataset. Ke
 - **WarOrgan.Data.BuildDataset** — a console tool for loading, validating and packaging dataset JSON files.
 - **Example dataset** — five faction rosters and a dataset definition showing how to use the model. See the [example notes and attribution](WarOrgan.Data.BuildDataset/Assets/Fracture/README.md).
 
+## Extended rules data contracts
+
+This fork also defines optional dataset fields for expandable Secondary Missions content and detachment-specific army-list unit limits. See [extended dataset contracts](docs/extended-dataset-contracts.md). The shared model can store and validate these fields; the WarOrgan app still needs corresponding UI and army-validation support before they become visible or enforceable.
+
 ## Building a dataset
 
 You need the .NET 10 SDK.
