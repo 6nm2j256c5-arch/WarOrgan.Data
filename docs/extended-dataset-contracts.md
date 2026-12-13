@@ -80,6 +80,40 @@ Example for Death Guard:
 
 The builder validates that each limit references a unit in the roster, that the maximum is positive, and that there are no duplicate limits for a unit at the same scope. The app must enforce the effective limit when units are added or removed from an army list and revalidate an existing list when its selected detachment changes. A dataset note alone is not enforcement.
 
+
+## Unit display category overrides
+
+`Unit.CategoryOverride` is an optional **presentation-only** category key. It must match a `CategoryKeywords.Keyword` entry in `DataSetDefinition`. When set, a compatible app must place the unit exactly once in that category and must not also place it in a category inferred from the unit's ordinary keywords.
+
+This property does not add, remove, or rewrite `Unit.Keywords` or `Unit.FactionKeywords`. Rules continue to use the original keywords. `CategoryKeywords` remains the ordered list of visible categories; `CategoryOverride` selects a unit's category independently of that display order.
+
+The feature is signalled by `DataSetFeatures.UnitCategoryOverrides`. The builder rejects an override if the feature flag is absent, if the value is blank/untrimmed, or if it does not match a declared category key.
+
+Death Guard routing example:
+
+```json
+{
+  "CategoryKeywords": [
+    {"Keyword": "Epic Hero"},
+    {"Keyword": "Character"},
+    {"Keyword": "Battleline"},
+    {"Keyword": "Infantry"},
+    {"Keyword": "Swarm"},
+    {"Keyword": "Beast"},
+    {"Keyword": "Vehicle"},
+    {"Keyword": "Dedicated Transport"},
+    {"Keyword": "Fortification"},
+    {"Keyword": "Allied Chaos Knights"}
+  ],
+  "Units": [
+    {"Id": "CHAOS RHINO", "CategoryOverride": "Dedicated Transport"},
+    {"Id": "KNIGHT DESPOILER", "CategoryOverride": "Allied Chaos Knights"}
+  ]
+}
+```
+
+The app must apply the override before keyword-derived grouping and must still preserve the source `Vehicle`, `Dedicated Transport`, `Character` and `Chaos Knights` keywords as appropriate. This avoids duplicate category placement and avoids corrupting rules-critical keywords. The converter/shared model can serialize and validate this contract; the iOS client must implement and test the actual routing. The released WarOrgan 3.1 client schema does not yet support the new member/feature, so legacy packages must omit both.
+
 ## Compatibility and app work required
 
 All added properties are optional and have safe defaults, so existing dataset JSON remains deserializable. The shared model and builder can carry and validate these fields, but the WarOrgan application must be updated to consume them before they have visible or enforcing behavior. The application source is not part of this repository; no app-side UI implementation is claimed by this PR.
